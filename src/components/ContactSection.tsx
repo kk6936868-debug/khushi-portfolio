@@ -1,16 +1,16 @@
-import { Check, Copy, ExternalLink, Instagram, Mail, Send } from 'lucide-react';
+import { Check, Copy, ExternalLink, Instagram, Mail, Phone, Send } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { PORTFOLIO_PROFILE } from '../data/portfolio';
 
 export function ContactSection() {
-  const [copiedField, setCopiedField] = useState<'email' | 'instagram' | null>(null);
+  const [copiedField, setCopiedField] = useState<'phone' | 'email' | 'instagram' | null>(null);
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
   const shouldReduceMotion = useReducedMotion();
 
-  const handleCopy = async (value: string, field: 'email' | 'instagram') => {
+  const handleCopy = async (value: string, field: 'phone' | 'email' | 'instagram') => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
@@ -55,6 +55,42 @@ export function ContactSection() {
               </p>
 
               <div className="mt-8 space-y-4">
+                {/* Phone Contact Card */}
+                <div className="flex flex-col gap-3 rounded-2xl border border-[#EADAE5] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F9EAF3] text-[#3B174D]">
+                      <Phone className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-[#7A3E65]">Phone</p>
+                      <a
+                        href={`tel:${PORTFOLIO_PROFILE.contact.phone}`}
+                        className="block truncate font-display text-base font-semibold tabular-nums text-[#2A0E38] hover:text-[#6B2D84]"
+                      >
+                        {PORTFOLIO_PROFILE.contact.phone}
+                      </a>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(PORTFOLIO_PROFILE.contact.phone, 'phone')}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E4CFE0] bg-[#FCF7FA] px-3.5 py-2 text-xs font-medium text-[#3B174D] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#B24E84] hover:bg-white"
+                  >
+                    {copiedField === 'phone' ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#3B174D]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
                 {/* Email Placeholder Card */}
                 <div className="flex flex-col gap-3 rounded-2xl border border-[#EADAE5] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3.5 min-w-0">

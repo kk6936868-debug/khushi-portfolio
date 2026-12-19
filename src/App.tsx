@@ -5,7 +5,9 @@
 
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { BookingSection } from './components/BookingSection';
 import { ContactSection } from './components/ContactSection';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
@@ -18,8 +20,9 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectSlot | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#FDF9FC] text-[#1F1428]">
-      <Navbar />
+    <ErrorBoundary>
+      <div className="min-h-screen bg-[#FDF9FC] text-[#1F1428]">
+        <Navbar />
       <main>
         <HeroSection />
 
@@ -41,6 +44,7 @@ export default function App() {
         <AboutSection />
         <SkillsSection />
         <WorkSection onSelectProject={setSelectedProject} />
+        <BookingSection />
         <ContactSection />
       </main>
       <Footer />
@@ -48,6 +52,7 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-    </div>
+      </div>
+    </ErrorBoundary>
   );
 }

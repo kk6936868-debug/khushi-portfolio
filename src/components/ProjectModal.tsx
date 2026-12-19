@@ -1,4 +1,4 @@
-import { Check, ExternalLink, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useEffect } from 'react';
 import type { ProjectSlot } from '../data/portfolio';
 
@@ -65,8 +65,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <span>{project.category}</span>
             <span aria-hidden="true">·</span>
             <span className="text-[#6E5A79]">{project.format}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-[#6E5A79]">{project.statusLabel}</span>
           </div>
 
           <h3
@@ -97,31 +95,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </ul>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#EFE2EB] bg-[#FCF7FA] p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-relaxed text-[#5C4866]">
-              To add your real video or sample link here later, update{' '}
-              <span className="font-medium text-[#3B174D]">mediaPlaceholderUrl</span> in{' '}
-              <span className="font-medium text-[#3B174D]">src/data/portfolio.ts</span>.
-            </p>
-            {project.mediaPlaceholderUrl ? (
-              <a
-                href={project.mediaPlaceholderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B174D] px-4 py-2 text-xs font-medium text-white whitespace-nowrap shrink-0 hover:bg-[#52216B]"
-              >
-                <span>Open Sample</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-xl bg-[#3B174D] px-4 py-2 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#52216B]"
-              >
-                Done
-              </button>
-            )}
+          <div className="mt-6 flex justify-end border-t border-[#F0E3EC] pt-5">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-xl bg-[#3B174D] px-5 py-2.5 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#52216B]"
+            >
+              Done
+            </button>
           </div>
         </div>
       </div>

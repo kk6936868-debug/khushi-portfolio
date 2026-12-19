@@ -15,6 +15,9 @@ export function Footer() {
           <a href="#work" className="transition-colors hover:text-[#3B174D]">
             Work
           </a>
+          <a href="#booking" className="transition-colors hover:text-[#3B174D]">
+            Book
+          </a>
           <a href="#contact" className="transition-colors hover:text-[#3B174D]">
             Contact
           </a>

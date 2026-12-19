@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "BookingRequest": {
+      "title": "Booking Request",
+      "description": "A consultation or project booking request submitted by a portfolio visitor.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Visitor's full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Visitor's contact email address.",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Visitor's phone number.",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+()\\-\\s]{7,20}$"
+        },
+        "preferredDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Preferred booking date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        },
+        "projectDetails": {
+          "type": "string",
+          "description": "Optional notes describing the project or campaign goals.",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Current workflow state of the booking request.",
+          "enum": ["pending", "confirmed", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the booking request was created."
+        }
+      },
+      "required": ["fullName", "email", "phone", "preferredDate", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Stores visitor booking requests submitted via the portfolio booking form. Public create with strict validation; read/list/update/delete restricted strictly to the verified portfolio owner."
+    }
+  }
+}
